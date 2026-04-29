@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="angular.min.js"></script>
+    <script src="App.js"></script>
+    <title>Document</title>
+</head>
+<body ng-controller="myctrl">
+    
+Search:
+<input type="text" ng-model="SearchText">
+<button ng-click="SearchText=''">Clear</button>
+
+Sort by:
+<select ng-model="sortfiled">
+    <option value="name">name</option>
+     <option value="fees">fees</option>
+      <option value="course">course</option>
+</select>
+
+show record:
+<input type="number" ng-model="limittovalue">
+
+    <h2>Student data</h2>
+
+    <table border="1">
+        <tr>
+            <th>id</th>
+            <th>name</th>
+            <th>email</th>
+            <th>Gender</th>
+            <th>course</th>
+            <th>hobbies</th>
+            <th>dob</th>
+            <th>address</th>
+            <th>fees</th>
+            <th>Action</th>
+        </tr>
+        <tr ng-repeat="s in student | filter : SearchText |orderBy:sortfiled | limitTo:limittovalue">
+            <td>{{s.sid}}</td>
+            <td>{{s.name}}</td>
+            <td>{{s.email}}</td>
+            <td>{{s.gender}}</td>
+            <td>{{s.course}}</td>
+            <td>{{s.hobbies}}</td>
+            <td>{{s.dob}}</td>
+            <td>{{s.address}}</td>
+            <td>{{s.fees}}</td>
+            <td><button ng-click="edit(s)">Edit</button>| <button ng-click="deletedata(s.sid)">Delete</button></td>
+        </tr>
+    </table>
+
+    <hr>
+
+    <h1>Student add / update</h1>
+
+    <form >
+        Id:
+        <input type="number" ng-model="newstudent.sid">
+        <br>
+        <br>
+        name:
+        <input type="text" ng-model="newstudent.name">
+        <br><br>
+        email:
+        <input type="email" ng-model="newstudent.email">
+        Gender:
+        <input type="radio" ng-model="newstudent.gender" value="male">Male 
+        <input type="radio" ng-model="newstudent.gender" value="female"> female 
+        <br>
+        Course:
+        <select ng-model="newstudent.course" required>
+            <option value="">Select</option>
+            <option >BCA</option>
+             <option >BBA</option>
+              <option >BCOM</option>
+        </select>
+        <br>
+        <br>
+        Hobbies:
+        <input type="checkbox" ng-model="h1" ng-change="sethobbies()"> Reading
+        <input type="checkbox" ng-model="h2" ng-change="sethobbies()"> Sports
+        <input type="checkbox" ng-model="h3" ng-change="sethobbies()"> Music
+        <br><br>
+
+        DOB:
+        <input type="date" ng-model="newstudent.dob">
+        <br>
+        <br>
+        Addrress:
+        <input type="text" ng-model="newstudent.address">
+        <br><br>
+        Fees:
+        <input type="number" ng-model="newstudent.fees">
+        <br>
+        <br>
+
+        <button ng-click="adddata(newstudent)">Add data</button>
+         <button ng-click="updatedata(newstudent)">update data</button>
+          <button ng-click="patchdata(newstudent)">patch data</button>
+
+    </form>
+
+    <p> message : {{msg}}</p>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="taskApp">
+<head>
+    <meta charset="UTF-8">
+    <title>Task App</title>
+
+    <script src="angular.min.js"></script>
+    <script src="App.js"></script>
+</head>
+
+<body ng-controller="taskCtrl">
+
+    <h1>Task Application</h1>
+
+    <!-- SEARCH -->
+    <h3>Search by Status</h3>
+    <input type="text" ng-model="statusFilter.status">
+
+    <!-- SORT -->
+    <h3>Sort</h3>
+    <button ng-click="sortField='taskName'; reverse=false">Ascending</button>
+    <button ng-click="sortField='taskName'; reverse=true">Descending</button>
+
+    <!-- TABLE -->
+    <h3>Task Data</h3>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        <tr ng-repeat="t in tasks | filter:statusFilter | orderBy:sortField:reverse | limitTo:5:((currentPage-1)*5)">
+            <td>{{t.taskId}}</td>
+            <td>{{t.taskName}}</td>
+            <td>{{t.status}}</td>
+            <td>
+                <button ng-click="updateStatus(t)">Update</button>
+                <button ng-click="deleteTask(t.taskId)">Delete</button>
+            </td>
+        </tr>
+    </table>
+
+    <!-- PAGINATION -->
+    <br>
+    <button ng-click="prevPage()">Previous</button>
+    <button ng-click="nextPage()">Next</button>
+
+    <hr>
+
+    <!-- ADD TASK -->
+    <h2>Add Task</h2>
+
+    <form ng-submit="addNewTask(newTask)">
+        <label>ID:</label>
+        <input type="number" ng-model="newTask.taskId" required><br><br>
+
+        <label>Name:</label>
+        <input type="text" ng-model="newTask.taskName" required><br><br>
+
+        <label>Status:</label>
+        <input type="radio" ng-model="newTask.status" value="Started">Started
+        <input type="radio" ng-model="newTask.status" value="In Progress">In Progress
+        <input type="radio" ng-model="newTask.status" value="Completed">Completed
+
+        <br><br>
+        <button type="submit">Add Task</button>
+    </form>
+
+    <h3>{{msg}}</h3>
+
+</body>
+</html>

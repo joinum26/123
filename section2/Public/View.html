@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="angular.min.js"></script>
+    <script src="App.js"></script>
+    <title>Document</title>
+</head>
+<body ng-controller="myctrl">
+    <h1>Employee data</h1>
+
+    Serach :
+    <input type="text" ng-model="search">
+    <table border="1">
+        <tr >
+            <th>id</th>
+            <th>name</th>
+            <th>department</th>
+            <th>salary</th>
+            <th>city</th>
+            <th>email</th>
+            <th>action</th>
+        </tr>
+        <tr ng-repeat="e in employee | filter:search">
+            <td>{{e.eid}}</td>
+            <td>{{e.name}}</td>
+            <td>{{e.department}}</td>
+            <td>{{e.salary}}</td>
+            <td>{{e.city}}</td>
+            <td>{{e.email}}</td>
+            <td><button ng-click="edit(e)">Edit</button>| <button ng-click="deletedata(e.eid)">Delete</button></td>
+        </tr>
+    </table>
+
+    <hr>
+
+    <h2>Add new data</h2>
+
+    <form>
+        id: 
+        <input type="number" ng-model="newemployee.eid">
+        <br>
+        Name:
+        <input type="text" ng-model="newemployee.name">
+        <br>
+        Department:
+        <input type="text" ng-model="newemployee.department">
+        <br>
+        Salary:
+        <input type="text" ng-model="newemployee.salary">
+        <br>
+        city:
+        <input type="radio" ng-model="newemployee.city" value="Surat">Surat
+        <input type="radio" ng-model="newemployee.city" value="Rajkot"> Rajkot
+        <input type="radio" ng-model="newemployee.city" value="Ahemdabad">Ahemdabad
+        <br>
+        Email:
+        <input type="email" ng-model="newemployee.email">
+        <br>
+        <button ng-click="adddata(newemployee)">adddata</button>
+        <button ng-click="updatedata(newemployee)">updatedata</button>
+        <button ng-click="patchdata(newemployee)">patchdata</button>
+    </form>
+    <p>mesaage : {{msg}}</p>
+</body>
+</html>

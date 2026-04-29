@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="angular.min.js"></script>
+    <script src="App.js"></script>
+    <title>Document</title>
+</head>
+<body ng-controller="myctrl">
+
+    <h2>Student data</h2>
+    <table border="1">
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>City</th>
+            <th>Action</th>
+        </tr>
+        <tr ng-repeat="s in student">
+            <th>{{s.sid}}</th>
+            <th>{{s.name}}</th>
+            <th>{{s.city}}</th>
+            <th><button ng-click="deletedata(s.sid)">Delete</button>|
+            <button ng-click="edit(s)">Edit</button></th>
+        </tr>
+    </table>
+
+    <hr>
+
+    <h1>Add / update student data</h1>
+
+    <form method="post">
+
+        Id:
+        <input type="number" ng-model="newstudent.sid" required>
+        <br>
+        <br>
+        name:
+        <input type="text" ng-model="newstudent.name" required>
+        <br>
+        <br>
+        city
+        <input type="text" ng-model="newstudent.city" required>
+        <br>
+        <br>
+        <button ng-click="adddata(newstudent)">add</button>
+        <button ng-click="updatedata(newstudent)">update</button>
+    </form>
+
+    <p>Message : {{msg}}</p>
+    
+</body>
+</html>
